@@ -1,0 +1,27 @@
+{
+  "name": "final_css_novoajadealice",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "sass --load-path=node_modules --quiet scss/main.scss css/main.css",
+    "watch": "sass --watch --load-path=node_modules --quiet scss/main.scss css/main.css"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JADENOVOA/Final_css_NovoaJadealice.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/JADENOVOA/Final_css_NovoaJadealice/issues"
+  },
+  "homepage": "https://github.com/JADENOVOA/Final_css_NovoaJadealice#readme",
+  "dependencies": {
+    "bootstrap": "^5.3.9",
+    "sass": "^1.109.0"
+  }
+}

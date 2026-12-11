@@ -1,0 +1,74 @@
+$primary: #0f766e;     
+$success: #16a34a;
+$warning: #f59e0b;
+$danger:  #dc2626;
+$font-family-sans-serif: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+@import "../node_modules/bootstrap/scss/bootstrap";
+@mixin hover-zoom($scale: 1.04, $shadow-color: rgba($primary, .35), $blur: 26px, $duration: .3s) {
+  transition: transform $duration ease, box-shadow $duration ease;
+  &:hover {
+    transform: scale($scale);
+    box-shadow: 0 10px $blur $shadow-color !important;
+  }
+}
+@keyframes pulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.12); box-shadow: 0 0 0 .6rem rgba($primary, .25); }
+  100% { transform: scale(1); }
+}
+
+@keyframes toast-slide-in {
+  from { transform: translateX(120%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+@keyframes bump {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50%      { transform: translate(-50%, -50%) scale(1.5); }
+}
+
+@keyframes shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+.main-wrapper { padding-top: 5rem !important; } 
+.product-card {
+  overflow: hidden;
+  @include hover-zoom(1.04, rgba($primary, .35), 26px);
+
+  .price-old { text-decoration: line-through; color: $gray-500; font-size: .9rem; }
+  .price-new { font-weight: 700; font-size: 1.25rem; color: $primary; }
+}
+.btn-add {
+  transition: transform .15s ease;
+  &:active { transform: scale(.92); }
+  &.pulse { animation: pulse .45s ease; }
+}
+.toast.show { animation: toast-slide-in .45s ease-out; }
+#cartCount.bump { animation: bump .35s ease; }
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: $gray-300;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .65), transparent);
+    animation: shimmer 1.3s infinite;
+  }
+
+  img {
+    opacity: 0;
+    transition: opacity .6s ease;
+    object-fit: contain;
+    background: #fff;
+  }
+
+  &.loaded {
+    background: #fff;
+    &::after { display: none; }
+    img { opacity: 1; }
+  }
+}
